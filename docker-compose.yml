@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: schedtracker_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: scheduser
+      POSTGRES_PASSWORD: schedpass
+      POSTGRES_DB: schedtracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scheduser -d schedtracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: schedtracker_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://scheduser:schedpass@db:5432/schedtracker
+      SECRET_KEY: change-me-in-production
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "python seed_admin.py && uvicorn main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build: ./frontend
+    container_name: schedtracker_ui
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:

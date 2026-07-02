@@ -1,0 +1,24 @@
+/* Shared CSS variables driving dark/light mode across the whole app (point 1). */
+:root {
+  --bg: #0d1117; --bg2: rgba(255,255,255,0.03); --bg3: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.06);
+  --text: #e6edf3; --text2: rgba(255,255,255,0.45); --text3: rgba(255,255,255,0.25);
+  --card: rgba(255,255,255,0.04); --header-bg: rgba(13,17,23,0.85);
+  --input-bg: rgba(255,255,255,0.06); --input-border: rgba(255,255,255,0.1);
+  --skeleton1: rgba(255,255,255,0.04); --skeleton2: rgba(255,255,255,0.08);
+  --row-hover: rgba(255,255,255,0.025); --modal-bg: #161b27;
+}
+.theme-light {
+  --bg: #f4f6fb; --bg2: rgba(0,0,0,0.02); --bg3: rgba(0,0,0,0.05);
+  --border: rgba(0,0,0,0.09); --border2: rgba(0,0,0,0.06);
+  --text: #1e1e2e; --text2: rgba(0,0,0,0.45); --text3: rgba(0,0,0,0.25);
+  --card: rgba(0,0,0,0.03); --header-bg: rgba(244,246,251,0.9);
+  --input-bg: rgba(0,0,0,0.04); --input-border: rgba(0,0,0,0.12);
+  --skeleton1: rgba(0,0,0,0.04); --skeleton2: rgba(0,0,0,0.08);
+  --row-hover: rgba(0,0,0,0.02); --modal-bg: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font-family: 'DM Sans', sans-serif; transition: background 0.3s, color 0.3s;
+}

@@ -344,11 +344,11 @@ export default function SubjectsPage() {
                   }
                 </span>
 
-                {/* <div className="sp-row-center"> */}
+                
                   <span className="sp-name">{fmtDateTime(s.created_at)}</span>
                   <span className="se-name">{fmtDateTime(s.completed_at)}</span>
                   
-                {/* </div> */}
+                
                 
                 <div className="sp-row-actions">
                   <button
